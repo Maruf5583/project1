@@ -1,3 +1,31 @@
+document.addEventListener("DOMContentLoaded", () => {
+  const yearElement = document.getElementById("year");
+  const actionButton = document.getElementById("actionButton");
+  const countElement = document.getElementById("count");
+  const messageElement = document.getElementById("message");
+
+  if (yearElement) {
+    yearElement.textContent = String(new Date().getFullYear());
+  }
+
+  let clickCount = 0;
+
+  if (actionButton && countElement && messageElement) {
+    actionButton.addEventListener("click", () => {
+      clickCount += 1;
+      countElement.textContent = String(clickCount);
+
+      if (clickCount === 1) {
+        messageElement.textContent = "Nice! You clicked once.";
+      } else if (clickCount < 5) {
+        messageElement.textContent = `Great! You have clicked ${clickCount} times.`;
+      } else {
+        messageElement.textContent = "You're on a roll! Keep going ✨";
+      }
+    });
+  }
+});
+
 
     // ---------- Data ----------
     const usdToBdt = 120;
